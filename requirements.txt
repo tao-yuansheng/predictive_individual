@@ -1,0 +1,29 @@
+# MSIN0097 Predictive Analytics — Individual Coursework
+# Python 3.12
+# Pin versions to those confirmed working in the development environment.
+
+# --- Core data stack ---
+numpy==1.26.4
+pandas==2.2.3
+
+# --- Visualisation ---
+matplotlib==3.10.1
+seaborn==0.13.2
+
+# --- Parquet I/O ---
+pyarrow==19.0.1
+
+# --- Machine learning ---
+scikit-learn==1.6.1
+xgboost==3.1.2
+lightgbm==4.6.0
+
+# --- Report build (scripts/build_docx.py) ---
+pypandoc==1.13
+python-docx==1.2.0
+
+# --- Notebooks ---
+jupyter
+notebook
+ipykernel==6.29.5
+ipython==8.26.0

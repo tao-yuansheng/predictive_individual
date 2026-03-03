@@ -1,0 +1,7 @@
+Feature,Severity,N,Mean,Median,Std,Min,Max
+speed_limit,Fatal,"1,502",46.82,50.0,16.2,20.0,70.0
+speed_limit,Serious,"23,566",37.36,30.0,14.96,20.0,70.0
+speed_limit,Slight,"75,856",35.21,30.0,14.24,20.0,70.0
+hour_of_day,Fatal,"1,502",13.39,14.0,6.16,0.0,23.0
+hour_of_day,Serious,"23,567",13.82,15.0,5.34,0.0,23.0
+hour_of_day,Slight,"75,858",13.72,14.0,5.07,0.0,23.0

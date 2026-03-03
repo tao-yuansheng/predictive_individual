@@ -1,0 +1,22 @@
+# ── Virtual environment ──────────────────────────────────────────────────────
+.venv/
+
+# ── Claude Code internal files ───────────────────────────────────────────────
+.claude/
+
+# ── Assignment brief and installer binaries ──────────────────────────────────
+*.pdf
+*.msi
+
+# ── Python cache ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+
+# ── Jupyter checkpoints ──────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Build artefacts ──────────────────────────────────────────────────────────
+# Fallback output written when the main docx is locked in Word
+reports/*_new.docx
+# Final submission copy (excluded from repo; use reports/MSIN0097_submission.docx)
+MSIN0097_Individual_Assignment_submission.docx
