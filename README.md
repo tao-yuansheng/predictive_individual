@@ -15,9 +15,10 @@ End-to-end multiclass classification pipeline predicting road collision severity
 │   ├── dft-road-casualty-statistics-vehicle-2024.csv
 │   └── dft-road-casualty-statistics-casualty-2024.csv
 ├── notebooks/
-│   ├── 01_eda.ipynb                 # Exploratory Data Analysis
-│   ├── 02_preparation.ipynb         # Merging, feature engineering, train/val/test split
-│   └── 03_modelling.ipynb           # Model training, tuning, evaluation
+│   ├── full_pipeline.ipynb          # Full pipeline (Steps 1–6) — run this
+│   ├── 01_eda.ipynb                 # Step 2: Exploratory Data Analysis
+│   ├── 02_preparation.ipynb         # Step 3: Data Preparation
+│   └── 03_modelling.ipynb           # Steps 4–6: Modelling and Evaluation
 ├── outputs/
 │   ├── eda/                         # EDA figures (PNG)
 │   ├── models/                      # Model figures and confusion matrices (PNG)
@@ -25,6 +26,7 @@ End-to-end multiclass classification pipeline predicting road collision severity
 │   ├── val.parquet                  # Validation set (Sep–Oct 2024)
 │   └── test.parquet                 # Test set (Nov–Dec 2024)
 ├── scripts/
+│   ├── merge_notebooks.py           # Regenerates full_pipeline.ipynb from the three source notebooks
 │   ├── build_docx.py                # Builds reports/MSIN0097_submission.docx
 │   └── regenerate_eda_plots.py      # Regenerates all EDA figures from source data
 ├── reports/
@@ -50,29 +52,30 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Run the analysis notebooks (in order)
+### 1. Run the full pipeline
 
-```bash
-jupyter notebook
-```
+Open `notebooks/full_pipeline.ipynb` and run all cells top-to-bottom. This is a single notebook covering all six steps of the coursework brief:
 
-| Notebook | What it does |
+| Step | Content |
 |---|---|
-| `01_eda.ipynb` | EDA — distributions, missingness, class imbalance, temporal trends |
-| `02_preparation.ipynb` | Merge tables, engineer features, split data, export parquets |
-| `03_modelling.ipynb` | Train 6 models, grid-search XGBoost, threshold analysis, error analysis |
+| Step 1 | Problem framing — dataset, target variable, success metrics, assumptions |
+| Step 2 | EDA — distributions, missingness, class imbalance, temporal trends |
+| Step 3 | Data preparation — merge tables, engineer features, split data, export parquets |
+| Step 4 | Model exploration — baselines, Random Forest, XGBoost, LightGBM, MLP |
+| Step 5 | Fine-tuning and evaluation — hyperparameter search, test-set evaluation, error analysis |
+| Step 6 | Final solution — model comparison summary and selection rationale |
 
-Each notebook is self-contained and saves all outputs to `outputs/`.
+All outputs are saved to `outputs/` automatically.
 
-### 3. Rebuild the submission document
+### 2. Rebuild the submission document
 
 ```bash
 python scripts/build_docx.py
 ```
 
-Reads `reports/report_draft.md` and `reports/appendix_agent_log.md`, applies Times New Roman 12pt styling, and writes `reports/MSIN0097_submission.docx`. Requires `pypandoc` and `python-docx` (installed automatically if missing).
+Reads `reports/report_draft.md` and `reports/appendix_agent_log.md`, applies Times New Roman 12pt styling, and writes `reports/MSIN0097_submission.docx`.
 
-### 4. Regenerate EDA figures
+### 3. Regenerate EDA figures
 
 ```bash
 python scripts/regenerate_eda_plots.py
@@ -99,4 +102,4 @@ Reads the raw CSVs directly and overwrites all PNGs in `outputs/eda/`.
 - All stochastic steps use `random_state=42`.
 - Train/val/test split is **chronological** (Jan–Aug / Sep–Oct / Nov–Dec 2024).
 - `data_raw/` is never modified.
-- Parquet files in `outputs/` are the sole intermediate artefacts consumed by `03_modelling.ipynb`.
+- Parquet files in `outputs/` are the sole intermediate artefacts consumed by Steps 4–6.
